@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - حجز مطاعم</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #FF6B6B;
+            --secondary-color: #4ECDC4;
+            --accent-color: #FFD166;
+            --dark-color: #2D3047;
+            --light-color: #F7F9FC;
+            --success-color: #06D6A0;
+            --danger-color: #EF476F;
+            --info-color: #118AB2;
+            --card-bg: #FFFFFF;
+            --shadow-color: rgba(45, 48, 71, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+            padding-top: 80px;
+        }
+        
+        /* الهيدر */
+        header {
+            background-color: var(--dark-color);
+            width: 100%;
+            height: 80px;
+            padding: 20px;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            right: 0;
+        }
+        
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .icon-bar {
+            display: none;
+            color: var(--accent-color);
+            font-size: 30px;
+            position: absolute;
+            right: 30px;
+            top: 10px;
+            cursor: pointer;
+            transition: .5s ease;
+        }
+        
+        .icon-bar:hover {
+            transform: rotate(90deg);
+        }
+        
+        nav .logo {
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+        
+        nav .image-logo img {
+            width: 60px;
+        }
+        
+        nav .logo i {
+            font-size: 25px;
+        }
+        
+        /* البحث */
+        nav .search {
+            display: flex;
+            align-items: center;
+            position: relative;
+            bottom: 0;
+        }
+        
+        nav .search input {
+            width: 350px;
+            height: 35px;
+            border-radius: 115px;
+            padding: 22px 12px;
+            outline: none;
+            color: white;
+            background-color: #404463;
+            border: 1px solid transparent;
+            transition: 1s ease;
+            font-size: 20px;
+            margin-left: 5px;
+        }
+        
+        nav .search input:focus {
+            border: 1px solid var(--accent-color);
+        }
+        
+        nav .search button {
+            border-radius: 140px;
+            padding: 13px 13px;
+            border: none;
+            font-size: 16px;
+            background-color: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            transition: .5s ease;
+        }
+        
+        nav .search button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 1px 10px 0px var(--danger-color);
+        }
+        
+        nav .search button i {
+            margin-left: 2px;
+        }
+        
+        nav .nav-left a {
+            padding: 12px 20px;
+            cursor: pointer;
+            border: 2px solid var(--accent-color);
+            background-color: var(--dark-color);
+            color: var(--accent-color);
+            font-size: 16px;
+            margin: -1px 10px;
+            border-radius: 12px;
+            transition: .5s ease;
+            display: inline-flex;
+            text-decoration: none;
+        }
+        
+        nav .nav-left a:hover {
+            transform: translatey(-5px);
+        }
+        
+        nav .nav-left a i {
+            margin-left: 5px;
+        }
+        
+        .after-login .user {
+            color: var(--accent-color);
+            font-size: 20px;
+            display: flex;
+            align-items: baseline;
+            left: 20px;
+            top: 34px;
+            position: fixed;
+        }
+        
+        .after-login .user .name {
+            display: flex;
+            margin-left: 20px;
+        }
+        
+        .after-login a {
+            color: var(--accent-color);
+            border: none;
+            text-decoration-line: none;
+        }
+        
+        .after-login h4 {
+            font-size: 15px;
+        }
+        
+        .after-login i {
+            margin-left: 5px;
+            transition: .5s ease;
+            cursor: pointer;
+        }
+        
+        .after-login .fa-right-from-bracket {
+            margin-right: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color) !important;
+            border-color: var(--secondary-color) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+        
+        .bg-primary {
+            background-color: var(--primary-color) !important;
+        }
+        
+        .border-primary {
+            border-color: var(--primary-color) !important;
+        }
+        
+        .contact-hero {
+            background: linear-gradient(rgba(45, 48, 71, 0.9), rgba(45, 48, 71, 0.7));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .contact-section {
+            padding: 0 20px;
+            margin-bottom: 80px;
+        }
+        
+        .contact-info-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: .5s ease;
+            height: 100%;
+        }
+        
+        .contact-info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .contact-info-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .contact-info-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+        
+        .contact-form-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.25rem rgba(255, 209, 102, 0.25);
+        }
+        
+        .form-label {
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+        
+        .footer {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            justify-content: center;
+            gap: 20px;
+            padding: 60px 0;
+        }
+        
+        .footer h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer .about-site {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+        }
+        
+        .footer .about-site p {
+            margin-bottom: 30px;
+        }
+        
+        .footer .about-site div {
+            margin-bottom: 10px;
+        }
+        
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 16px;
+            transition: .3s ease;
+        }
+        
+        .footer a:hover {
+            color: var(--accent-color);
+        }
+        
+        .footer li {
+            list-style: none;
+            margin-bottom: 15px;
+            transition: .3s ease;
+        }
+        
+        .footer li:hover {
+            transform: translateX(-5px);
+        }
+        
+        p {
+            word-spacing: 1px;
+            line-height: 1.9;
+        }
+        
+        .footer-end {
+            text-align: center;
+            padding-top: 30px;
+            padding-bottom: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* الازرار العائمة */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 99;
+            display: inline-flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .floating-buttons button {
+            background-color: red;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            transition: .5s ease;
+        }
+        
+        .floating-buttons button:first-child {
+            background-color: var(--primary-color);
+        }
+        
+        .floating-buttons button:nth-child(2) {
+            background-color: #25D366;
+        }
+        
+        .floating-buttons button:last-of-type {
+            background-color: white;
+            color: var(--dark-color);
+        }
+        
+        .floating-buttons a:hover,
+        .floating-buttons button:hover {
+            transform: scale(1.15);
+        }
+        
+        .floating-buttons button.mood {
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .contact-form-card {
+                padding: 25px;
+            }
+            
+            .icon-bar {
+                display: block;
+            }
+            
+            .nav {
+                display: none;
+                flex-direction: column;
+                margin-top: 40px;
+                gap: 20px;
+                background-color: var(--dark-color);
+                width: 250px;
+                position: absolute;
+                right: 0;
+                top: 10px;
+                height: 93vh;
+                text-align: center;
+                transition: 1s ease;
+            }
+            
+            nav .logo {
+                margin-top: 20px;
+                font-size: 12px;
+            }
+            
+            .nav-left {
+                margin-bottom: 20px;
+            }
+            
+            nav .nav-left a {
+                margin-bottom: 10px;
+                width: 100%;
+                border: none;
+                margin-right: 0px;
+                border-bottom: 2px solid var(--accent-color);
+                border-radius: 0;
+                display: flex;
+                justify-content: center;
+            }
+            
+            header {
+                height: 50px;
+            }
+            
+            .icon-bar {
+                display: flex;
+            }
+            
+            nav span {
+                display: block;
+            }
+        }
+        
+        .active {
+            display: flex !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="icon-bar">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav class="nav">
+            <div class="logo">
+                <i class="fa-solid fa-utensils"></i>
+                <h1>حجز مطاعم</h1>
+            </div>
+
+            <div class="search">
+                <input type="search" name="" id="search" placeholder="ابحث عن مطعمك المفضل">
+                <button>
+                    <i class="fa-solid fa-search"></i>
+                    <span>بحث</span>
+                </button>
+            </div>
+
+            <div class="nav-left">
+                <div class="link-login">
+                    <a href="index.html" class="login">
+                        <i class="fa-solid fa-right-to-bracket "></i>
+                        <span>الصفحة الرئيسية</span>
+                    </a>
+
+                </div>
+            </div>
+        </nav>
+        <div class="after-login">
+        </div>
+    </header>
+
+    <section class="contact-hero">
+        <div class="container">
+            <h1><i class="fas fa-headset me-3"></i>تواصل معنا</h1>
+            <p class="lead">نحن هنا لمساعدتك! هل لديك استفسار أو اقتراح أو تحتاج إلى دعم؟ لا تتردد في التواصل معنا وسنرد عليك في أقرب وقت ممكن.</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <h2 class="mb-4 text-primary"><i class="fas fa-info-circle me-2"></i>معلومات الاتصال</h2>
+                    
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <div class="contact-info-card">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h3>عنواننا</h3>
+                                <p>المنيا، مصر</p>
+                                <p class="text-muted">شارع التسوق، بجوار بنك مصر</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="contact-info-card">
+                                <i class="fas fa-phone"></i>
+                                <h3>اتصل بنا</h3>
+                                <p>+20 100 000000</p>
+                                <!-- <p>+</p> -->
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="contact-info-card">
+                                <i class="fas fa-envelope"></i>
+                                <h3>البريد الإلكتروني</h3>
+                                <p>info@gmail.com</p>
+                                <!-- <p>info@hazmataam.com</p> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="contact-form-card">
+                        <h2 class="mb-4 text-primary"><i class="fas fa-paper-plane me-2"></i>أرسل رسالتك</h2>
+                        <p class="mb-4">املأ النموذج التالي وسنقوم بالرد عليك خلال 24 ساعة</p>
+                        
+                        <form id="contactForm" class="needs-validation" >
+                            <div class="row g-3">
+                                <!-- الاسم -->
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">الاسم الكامل *</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" id="name" required>
+                                        <div class="invalid-feedback">
+                                            من فضلك أدخل اسمك الكامل
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">البريد الإلكتروني *</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control" id="email" required>
+                                        <div class="invalid-feedback">
+                                            من فضلك أدخل بريد إلكتروني صحيح
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">رقم الهاتف</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                        <input type="tel" class="form-control" id="phone">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label for="inquiryType" class="form-label">نوع الاستفسار *</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="fas fa-question-circle"></i></span>
+                                        <select class="form-select" id="inquiryType" required>
+                                            <option value="" selected disabled>اختر نوع الاستفسار</option>
+                                            <option value="general">استفسار عام</option>
+                                            <option value="technical">دعم فني</option>
+                                            <option value="booking">مشكلة في الحجز</option>
+                                            <option value="suggestion">اقتراح</option>
+                                            <option value="complaint">شكوى</option>
+                                            <option value="partnership">شراكة</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            من فضلك اختر نوع الاستفسار
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="subject" class="form-label">موضوع الرسالة *</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="fas fa-heading"></i></span>
+                                        <input type="text" class="form-control" id="subject" required>
+                                        <div class="invalid-feedback">
+                                            من فضلك أدخل موضوع الرسالة
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label for="message" class="form-label">الرسالة *</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="fas fa-comment-dots"></i></span>
+                                        <textarea class="form-control" id="message" rows="6" required></textarea>
+                                        <div class="invalid-feedback">
+                                            من فضلك أدخل رسالتك
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                        <label class="form-check-label" for="agreeTerms">
+                                            أوافق على <a href="#" class="text-primary">شروط الخدمة</a> و <a href="#" class="text-primary">سياسة الخصوصية</a> *
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            يجب أن توافق على الشروط قبل الإرسال
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 mt-4">
+                                    <button class="btn btn-primary btn-lg px-5" type="submit">
+                                        <i class="fas fa-paper-plane me-2"></i>إرسال الرسالة
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <div id="successMessage" class="alert alert-success mt-4 d-none" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>تم إرسال رسالتك بنجاح!</strong> شكرًا لتواصلك معنا، سنرد عليك في أقرب وقت ممكن.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer">
+            <div class="about-site">
+                <h2>عن حجز مطاعم</h2>
+                <p>منصة رائدة في مجال حجز المطاعم في مصر، نسعى لتقديم أفضل تجربة حجز للعملاء وأفضل حلول إدارة للمطاعم.</p>
+                <div>
+                    <i class="fas fa-building"></i>
+                    <span>شركة حجز مطاعم اونلاين</span>
+                </div>
+
+                <div>
+                    <i class="fas fa-id-card"></i>
+                    <span>السجل التجاري: 000000</span>
+                </div>
+
+                <div>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>المنيا، مصر</span>
+                </div>
+
+            </div>
+
+            <div class="links">
+                <h2>روابط سريعة</h2>
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>الرئيسية</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="HTML/Restaurants-Page.html">
+                            <i class="fas fa-utensils"></i>
+                            <span>المطاعم</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-user"></i>
+                            <span>الملف الرئيسي</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="HTML/roules.html">
+                            <i class="fas fa-file-alt"></i>
+                            <span>الشروط والاحكام</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>تواصل معنا</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="services">
+                <h2>خدماتنا</h2>
+                <ul>
+                    <li>
+                        <a href="HTML/Restaurants-Page.html">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>حجز المطاعم</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="follow-us">
+                <h2>تابعنا</h2>
+                <ul>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-linkedin"></i>
+                            <span>Linkedin</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TikTok</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-end">
+            <p>© 2026  <strong>حجز مطاعم</strong>. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <div class="floating-buttons">
+        <button class="up"><i class="fa-solid fa-angle-up"></i></button>
+        <button><i class="fa-brands fa-whatsapp"></i></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+
+</body>
+</html>

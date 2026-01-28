@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../CSS/profil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <title>الملف الشخصي</title>
+</head>
+<body>
+    <header >
+        <nav>
+
+            <div class="logo">
+                <i class="fa-solid fa-utensils"></i>
+                <h1>حجز مطاعم</h1>
+            </div>
+
+                <a href="../index.html" class="go-home" >
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                
+                
+            </nav>
+            <div class="icon-bell">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <i onclick="logout()" class="fa-solid fa-right-from-bracket"></i>
+        
+    </header> 
+
+    <section>
+        <div class="hero">
+            <div class="avatar">B</div>
+            <h2>بهاء حسن</h2>
+
+            <p>عضو منذ <span></span></p>
+
+            <div class="information-user">
+
+                <div class="inf-box">
+                    <i class="fas fa-calendar-check"></i>
+                    <span class="number" id="count-booking-active">0</span>
+                    <span class="text">حجوزات نشطة</span>
+                </div>
+                
+                <div class="inf-box">
+                    <i class="fas fa-star"></i>
+                    <span class="number">4.5</span>
+                    <span class="text">متوسط التقييمات</span>
+                </div>
+                
+                <div class="inf-box">
+                    <i class="fas fa-trophy"></i>
+                    <span class="number">ذهبي</span>
+                    <span class="text">المستوى</span>
+                </div>
+            </div>
+        </div>
+
+        
+    </section>
+
+    <section> 
+        <div class="info-user">
+            <div class="info-account-user">
+                <div class="head">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>معلومات الحساب</h3>
+                </div>
+                <ul>
+                    <!-- <li>
+                        <i class="fas fa-user"></i>
+                        <div class="text">
+                            <h3>الاسم الكامل</h3>
+                            <p>بهاء حسن</p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <div class="text">
+                            <h3>البريد الإلكتروني</h3>
+                            <p>bahaa@example.com</p>
+                        </div>
+                    </li>
+
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <div class="text">
+                            <h3>رقم الهاتف</h3>
+                            <p>+20 100 123 4567</p>
+                        </div>
+                    </li> -->
+                </ul>
+
+                <button onclick="editInfoUser()" class="edit-info-user">
+                    <i class="fas fa-edit"></i>
+                    <h4>تعديل الملف الشخصي</h4>
+                </button>
+            </div>
+
+            <div id="transparent">
+                <!-- <div class="info-account-user" >
+                    <div class="head">
+                        
+                        <h3>تعديل المعلومات الشخصية</h3>
+                    </div>
+                    <ul>
+                        <li>
+                            <i class="fas fa-user"></i>
+                            <div class="text">
+                                <h3>الاسم الكامل</h3>
+                                <p>بهاء حسن</p>
+                            </div>
+                        </li>
+    
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div class="text">
+                                <h3>البريد الإلكتروني</h3>
+                                <p>bahaa@example.com</p>
+                            </div>
+                        </li>
+    
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div class="text">
+                                <h3>رقم الهاتف</h3>
+                                <p>+20 100 123 4567</p>
+                            </div>
+                        </li>
+                    </ul>
+    
+                    <div class="two-button">
+                        <button onclick="hidTransparent()" id="btn-cancel">إلغاء</button>
+                        <button id="btn-edit">تعديل</button>
+                    </div>
+                </div> -->
+
+            </div>
+    
+            <div class="bookings">
+                <div class="head-1">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>حجوزاتي</h3>
+                </div>
+
+                <div class="filters" id="filters">
+                    <button id="all" class="active all"><span id="filter-all-booking">الكل</span> <span id="all-booking"></span></button>
+                    <button class="accoming" id="accoming"><span id="filter-accoming-booking">القادمة</span> <span id="accoming-booking"></span></button>
+                    <button class="completed"><span id="filter-completed-booking">المكتملة</span> <span id="completed-booking"></span></button>
+                    <button class="cancelled"><span id="filter-cancelled-booking">الملغية</span> <span id="cancelled-booking"></span></button>
+                </div>
+
+                <div class="bookings-list">
+                    <!-- <div class="booking-card coming-card"> -->
+                        <!-- <div class="head-booking-card">
+                            <h3>مطعم فريكة</h3>
+                            <span class="coming">قادم</span>
+                        </div>
+
+                        <p>مطعم سوري - المنيا</p>
+
+                        <div class="booking-details">
+                            <div class="date">
+                                <i class="fas fa-calendar"></i>
+                                <span>الخميس، 20 يناير 2026</span>
+                            </div>
+                            <div class="time">
+                                <i class="fas fa-clock"></i>
+                                <span>8:00 مساءً</span>
+                            </div>
+                            <div class="count-people">
+                                <i class="fas fa-users"></i>
+                                <span>4 أشخاص</span>
+                            </div>
+                        </div>
+                    
+                    <div class="btns">
+                        <button on class="btn-outline">
+                            <i class="fas fa-eye"></i>
+                            <span>التفاصيل</span>
+                        </button>
+                        <button class="btn-danger">
+                            <i class="fas fa-times"></i>
+                            <span>إلغاء الحجز</span>
+                        </button>
+                        <button class="btn-success">
+                            <i class="fas fa-edit"></i>
+                            <span>تعديل</span>
+                        </button>
+                    </div>-->
+                    <!-- </div> -->
+
+                    <!-- <div class="booking-card completed-card">
+                        <div class="head-booking-card">
+                            <h3>مطعم فريكة</h3>
+                            <span class="completed">مكتمل</span>
+                        </div>
+
+                        <p>مطعم سوري - المنيا</p>
+
+                        <div class="booking-details">
+                            <div class="date">
+                                <i class="fas fa-calendar"></i>
+                                <span>الخميس، 20 يناير 2026</span>
+                            </div>
+                            <div class="time">
+                                <i class="fas fa-clock"></i>
+                                <span>8:00 مساءً</span>
+                            </div>
+                            <div class="count-people">
+                                <i class="fas fa-users"></i>
+                                <span>4 أشخاص</span>
+                            </div>
+                        </div>
+                    
+                    <div class="btns">
+                        <button class="btn-outline">
+                            <i class="fas fa-eye"></i>
+                            <span>التفاصيل</span>
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="fas fa-star"></i>
+                            <span>تقييم التجربة</span>
+                        </button>
+                        <button class="btn-success">
+                            <i class="fas fa-redo"></i>
+                            <span>اعادة الحجز</span>
+                        </button>
+                    </div>
+                    </div> -->
+
+                    <!-- <div class="booking-card cancelled-card"> -->
+                        <!-- <div class="head-booking-card">
+                            <h3>مطعم فريكة</h3>
+                            <span class="cancelled">ملغي</span>
+                        </div>
+
+                        <p>مطعم سوري - المنيا</p>
+
+                        <div class="booking-details">
+                            <div class="date">
+                                <i class="fas fa-calendar"></i>
+                                <span>الخميس، 20 يناير 2026</span>
+                            </div>
+                            <div class="time">
+                                <i class="fas fa-clock"></i>
+                                <span>8:00 مساءً</span>
+                            </div>
+                            <div class="count-people">
+                                <i class="fas fa-users"></i>
+                                <span>4 أشخاص</span>
+                            </div>
+                        </div>
+                    
+                    <div class="btns">
+                        <button class="btn-outline">
+                            <i class="fas fa-eye"></i>
+                            <span>التفاصيل</span>
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="fas fa-redo"></i>
+                            <span>اعادة الحجز</span>
+                        </button>
+                    </div> -->
+                    <!-- </div>  -->
+                </div>
+                
+                <div id="transparen">
+                    <div class="form">
+            <div class="grid">
+                <div class="name">
+                    <label for="name">
+                        <i class="fas fa-user"></i>
+                        <span>الاسم بالكامل *</span>
+                    </label>
+                    <input type="text" name="" id="name" placeholder="ادحل اسمك ثلاثي">
+                </div>
+                <div class="phone">
+                    <label for="phone">
+                        <i class="fas fa-phone"></i>
+                        <span>رقم الهاتف *</span>
+                    </label>
+                    <input type="text" name="" id="phone" placeholder="01000000000">
+                </div>
+                <div class="email">
+                    <label for="email">
+                        <i class="fas fa-envelope"></i>
+                        <span> البريد الإلكتروني *</span>
+                    </label>
+                    <input type="email" name="" id="email" placeholder="example@gmail.com">
+                </div>
+                <div class="count-people">
+                    <label for="count-people">
+                        <i class="fas fa-users"></i>
+                        <span>عدد الأشخاص *</span>
+                    </label>
+                    <input type="text" name="" id="count-people" value="0">
+                </div>
+                <div class="date">
+                    <label for="date">
+                        <i class="fas fa-calendar-day"></i>
+                        <span>تاريخ الحجز *</span>
+                    </label>
+                    <input type="date" name="" id="date" placeholder="example@gmail.com">
+                </div>
+                <div class="time">
+                    <label for="time">
+                        <i class="fas fa-clock"></i>
+                        <span>وقت الحجز *</span>
+                    </label>
+                    <select name="" id="time">
+                        <option selected disabled value="">اختر الوقت المناسب</option>
+                        <option value="11 ص">11 ص</option>
+                        <option value="12 م">12 م</option>
+                        <option value="1 م">1 م</option>
+                        <option value="2 م">2 م</option>
+                        <option value="3 م">3 م</option>
+                        <option value="4 م">4 م</option>
+                        <option value="5 م">5 م</option>
+                        <option value="6 م">6 م</option>
+                        <option value="7 م">7 م</option>
+                        <option value="8 م">8 م</option>
+                        <option value="9 م">9 م</option>
+                        <option value="10 م">10 م</option>
+                        <option value="11 م">11 م</option>
+                        <option value="12 م">12 ص</option>
+                        <option value="1 ص">1 ص</option>
+                        <option value="2 ص">2 ص</option>
+                        <option value="3 ص">3 ص</option>
+                    </select>
+                </div>
+    
+                <div class="nots">
+                    <label for="nots">
+                        <i class="fas fa-sticky-note"></i>
+                        <span>ملاحظات خاصة</span>
+                    </label>
+                    <textarea name="" id="nots" placeholder="ملاحظات اضافية مثل : عيد ميلاد , حساسية من طعام معين"></textarea>
+                </div>
+            </div>
+
+            <div class="footer-form">    
+    
+            <div class="btns">
+                <button id="hid-form" class="primary">
+                    الغاء
+                </button>
+                <button id="edit" class="success">
+                    تعديل
+                </button>
+            </div>
+    
+            <P class="help">
+                <i class="fas fa-question-circle"></i>
+                <span>تحتاج مساعدة ؟ <a href="">اتصل بنا: 01016326673</a></span>
+            </P>
+        </div>
+
+                    </div>
+                </div>
+                
+
+                
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer">
+            <div class="about-site">
+                <h2>عن حجز مطاعم</h2>
+                <p>منصة رائدة في مجال حجز المطاعم في مصر، نسعى لتقديم أفضل تجربة حجز للعملاء وأفضل حلول إدارة للمطاعم.</p>
+                <div>
+                    <i class="fas fa-building"></i>
+                    <span>شركة حجز مطاعم اونلاين</span>
+                </div>
+
+                <div>
+                    <i class="fas fa-id-card"></i>
+                    <span>السجل التجاري: 000000</span>
+                </div>
+
+                <div>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>المنيا، مصر</span>
+                </div>
+
+            </div>
+
+            <div class="links">
+                <h2>روابط سريعة</h2>
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>الرئيسية</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="HTML/Restaurants-Page.html">
+                            <i class="fas fa-utensils"></i>
+                            <span>المطاعم</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-user"></i>
+                            <span>الملف الرئيسي</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="roules.html">
+                            <i class="fas fa-file-alt"></i>
+                            <span>الشروط والاحكام</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../contact.html">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>تواصل معنا</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="services">
+                <h2>خدماتنا</h2>
+                <ul>
+                    <li>
+                        <a href="HTML/Restaurants-Page.html">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>حجز المطاعم</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="follow-us">
+                <h2>تابعنا</h2>
+                <ul>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-linkedin"></i>
+                            <span>Linkedin</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-youtube"></i>
+                            <span>YouTube</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fab fa-tiktok"></i>
+                            <span>TikTok</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-end">
+            <p>© 2026  <strong>حجز مطاعم</strong>. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <div class="floating-buttons">
+        <button class="up"><i class="fa-solid fa-angle-up"></i></button>
+        <button><i class="fa-brands fa-whatsapp"></i></button>
+    </div>
+
+    
+    <div id="show-details-booking">
+        <!-- <div class="show-details">
+                <h2>
+                    <i class="fas fa-info-circle"></i>
+                    <span>تفاصيل الحجز</span>
+                </h2>
+            <div class="grid-show-details">
+                <div >
+                    <i class="fas fa-user"></i>
+                    <p><strong>الاسم : </strong> <span>بهاء حسن</span></p>
+                </div>
+                <div >
+                    <i class="fas fa-hashtag"></i>
+                    <p><strong>رقم الحجز : </strong> <span> 0000</span></p>
+                </div>
+                <div >
+                    <i class="fas fa-phone"></i>
+                    <p><strong>الهاتف:</strong> <span>01000000000</span></p>
+                </div>
+                <div >
+                    <i class="fas fa-user"></i>
+                    <p><strong>البريد الإلكتروني:</strong> <span>bahaa.hassan.m@gmail.com</span></p>
+                </div>
+                <div >
+                    <i class="fas fa-calendar-day"></i>
+                    <p><strong>التاريخ:</strong> <span>2026-01-23</span></p>
+                </div>
+                <div >
+                    <i class="fas fa-clock"></i>
+                    <p><strong>الوقت:</strong> <span>7 م</span></p>
+                </div>
+                <div >
+                    <i class="fas fa-users"></i>
+                    <p><strong>عدد الأشخاص:</strong> <span>0 أشخاص</span></p>
+                </div>
+                <div>
+                    <i class="fas fa-store"></i>
+                    <p><strong>اسم المطعم:</strong> <span>فريكة</span></p>
+                </div>
+                <div>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p><strong>العنوان:</strong> <span>المنيا الجديدة</span></p>
+                </div>
+                <div>
+                    <i class="fas fa-calendar-day"></i>
+                    <p><strong>هاتف المطعم:</strong> <span>01000000000</span></p>
+                </div>
+
+                <button>
+                    الغاء
+                </button>
+            </div>
+
+        </div> -->
+    </div>
+
+
+
+    <script src="../JS/profil.js"></script>
+
+</body>
+</html>
